@@ -1,0 +1,12 @@
+node_modules/
+tests/reference/
+benchmark/.generated/
+example/.generated/
+AutoMark-Next.zip
+.worklogs/
+
+/docs/.vitepress/cache/
+/docs/.vitepress/dist/
+/docs/public/runtime/
+
+/reports/**/*.log

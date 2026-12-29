@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "data": { "todos": [], "draft": "" },
+  "frames": {
+    "div": {
+      "input": { "aria-label": "Tâche", "value": "{{draft}}", "oninput": { "set": { "draft": "{{$event.value}}" } } },
+      "button": { "textContent": "Ajouter", "onclick": { "sequence": [
+        { "push": { "to": "todos", "value": { "id": "{{$uid}}", "text": "{{draft}}", "done": false } } },
+        { "set": { "draft": "" } }
+      ] } },
+      "ul": { "$repeat": { "items": "todos", "as": "todo", "key": "id",
+        "render": { "li": { "textContent": "{{todo.text}}", "onclick": { "toggle": "todo.done" } } }
+      } }
+    }
+  }
+}

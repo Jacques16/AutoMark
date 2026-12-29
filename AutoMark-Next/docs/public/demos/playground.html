@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Playground AutoMark</title>
+<link rel="stylesheet" href="demo.css">
+<div class="grid">
+  <div>
+    <label for="code">JavaScript</label>
+    <textarea id="code" rows="14" spellcheck="false">AutoMark({
+  el: '#app',
+  data: { count: 0 },
+  frames: {
+    h1: 'Compteur : {{ count }}',
+    button: {
+      textContent: '+1',
+      onclick() { this.count++ }
+    }
+  }
+})</textarea>
+    <button id="run" type="button">Exécuter</button>
+    <p id="error" role="status"></p>
+  </div>
+  <div>
+    <div>Aperçu</div>
+    <iframe id="preview" title="Résultat AutoMark" sandbox="allow-scripts"></iframe>
+    <details open>
+      <summary>HTML généré</summary>
+      <pre id="html"></pre>
+    </details>
+  </div>
+</div>
+<script type="module" src="playground.js"></script>
+</html>

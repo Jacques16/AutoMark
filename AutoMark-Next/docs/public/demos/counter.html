@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Compteur</title>
+<link rel="stylesheet" href="demo.css">
+<main id="app"></main>
+<script src="../runtime/automark.js"></script>
+<script>
+  AutoMark({
+    el: '#app',
+    data: { count: 0 },
+    frames: {
+      p: { textContent: ctx => `Compteur : ${ctx.count}`, 'aria-live': 'polite' },
+      buttonMinus: { textContent: '−1', onclick: (_, ctx) => { ctx.count-- } },
+      buttonPlus: { textContent: '+1', onclick: (_, ctx) => { ctx.count++ } },
+      buttonReset: { textContent: 'Réinitialiser', onclick: (_, ctx) => { ctx.count = 0 } }
+    }
+  })
+</script>
+</html>

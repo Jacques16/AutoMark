@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Atelier JSON AutoMark</title>
+<link rel="stylesheet" href="demo.css">
+<style>
+body {padding: .5rem}
+.grid {grid-template-columns: 1.2fr 1fr; gap: 1.25rem}
+header {display:flex; justify-content:space-between; align-items:center; min-height:2.8rem; gap:.5rem}
+label, strong {font-weight:600}
+textarea {display:block; min-height:22rem; padding:1rem; border:1px solid #858b97; border-radius:6px; tab-size:2; resize:vertical}
+select {font:inherit; padding:.3rem; max-width:60%}
+button {border:0; color:white; background:#3451b2; padding:.5rem .85rem; border-radius:6px}
+#preview {overflow-wrap:anywhere; padding-block:1rem; border-top:1px solid #858b97}
+#preview input {width:100%;box-sizing:border-box;margin-bottom:.75rem}
+#feedback {font-size:.9rem;margin-top:.6rem;overflow-wrap:anywhere}
+.invalid {color:light-dark(#a02216,#ffaba1)}
+@media(max-width:560px){.grid{grid-template-columns:1fr;gap:.25rem}textarea{min-height:13rem;height:13rem}}
+</style>
+<div class="grid">
+  <div>
+    <header><label for="spec">JSON v1</label><select id="recipe" aria-label="Exemple"><option>Compteur</option><option>Visibilité</option><option>Liste</option><option>Saisie</option></select></header>
+    <textarea id="spec" spellcheck="false"></textarea>
+    <div id="feedback" role="status" aria-live="polite"></div>
+  </div>
+  <section>
+    <header><strong>Aperçu</strong></header>
+    <div id="preview"></div>
+  </section>
+</div>
+<script src="../runtime/automark.js"></script>
+<script src="../runtime/automark-json.js"></script>
+<script src="json.js"></script>
+</html>

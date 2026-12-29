@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Dynamic value</title>
+</head>
+
+<body>
+ <view-marker name="dynamic-value"></view-marker>
+<script src="../../res/AutoMark.js"></script>
+<script>
+ const app = new AutoMark({
+  name: "dynamic-value",
+  data: {
+   header: {
+    h1: "AutoMark.js",
+   },
+   text: {
+    p: "Happiness makes up in height what it lacks in length.",
+    btn: {
+     change: "change the title"
+    }
+   }
+  },
+  frames: {
+   h1: ctx => ctx.header.h1,
+   p: ctx => ctx.text.p,
+   button: {
+    type: "button",
+    textContent: ctx => ctx.text.btn.change,
+    onclick: (_, ctx) => {
+     ctx.header.h1 = ctx.text.p
+    }
+   }
+  }
+ })
+</script>
+</body>
+
+</html>
