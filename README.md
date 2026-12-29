@@ -450,3 +450,27 @@ That concludes the AutoMark documentation. We hope you find this framework usefu
 ## AutoMark Next
 
 [AutoMark Next](AutoMark-Next/README.md) contains the current development version, including the JSON runtime, documentation, examples, and benchmarks.
+
+### Download AutoMark Next v0.1.0
+
+- [AutoMark.js](https://github.com/Jacques16/AutoMark/releases/download/automark-next-v0.1.0/AutoMark.js) — AutoMark Next core.
+- [automark-json.js](https://github.com/Jacques16/AutoMark/releases/download/automark-next-v0.1.0/automark-json.js) — Full JSON module with `schema()` and `promptGuide()`.
+- [automark-json.runtime.js](https://github.com/Jacques16/AutoMark/releases/download/automark-next-v0.1.0/automark-json.runtime.js) — JSON runtime for rendering prepared specs.
+
+### Load AutoMark Next with a JSON module
+
+Save the core and your chosen JSON bundle next to your HTML file. Load the core first, then one JSON module from the same release. This example uses the runtime. To use the full module, change the second script’s `src` to `./automark-json.js`.
+
+```html
+<div id="app"></div>
+
+<script src="./AutoMark.js"></script>
+<script src="./automark-json.runtime.js"></script>
+<script>
+  AutoMark.json({
+    version: 1,
+    data: {},
+    frames: { h1: 'Hello from AutoMark Next!' }
+  }, { el: '#app' })
+</script>
+```
