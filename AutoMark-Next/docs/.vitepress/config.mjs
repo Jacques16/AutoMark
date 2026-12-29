@@ -10,6 +10,7 @@ const guide = [
 ].map(([text, page]) => ({ text, link: '/guide/' + page }))
 
 export default defineConfig({
+  base: process.env.VITEPRESS_BASE_PATH || '/',
   lang: 'fr',
   title: 'AutoMark',
   description: 'Construire des interfaces réactives avec des objets JavaScript.',
