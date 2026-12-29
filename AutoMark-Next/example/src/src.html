@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Tuto - src</title>
+ <style>
+  input {
+   border: 1px solid #ddd;
+  }
+  .preview {
+   display: grid;
+   place-items: center;
+   height: 300px;
+   margin-block-start: 8px;
+   overflow: hidden;
+   border-radius: 8px;
+   background: #f4f5f7;
+   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 10%);
+  }
+  .preview img {
+   display: none;
+   width: 100%;
+   height: 100%;
+   min-height: 0;
+   object-fit: contain;
+  }
+  .preview-status {
+   margin: 0 16px;
+   color: #424958;
+   font: 1rem/1.5 system-ui, sans-serif;
+   text-align: center;
+  }
+  .preview[data-ready] img {
+   display: block;
+  }
+  .preview[data-ready] .preview-status {
+   display: none;
+  }
+ </style>
+</head>
+
+<body>
+ <view-marker name="src"></view-marker>
+ <script src="../../res/AutoMark.js"></script>
+ <script>
+  const app = new AutoMark({
+   name: 'src',
+   data: {
+    bind: {
+     path: ''
+    }
+   },
+   frames: {
+    // on-value writes the field value to bind.path when the input loses focus.
+    'input.on-value': ['bind.path'],
+    'input.placeholder': ['Try uxi.png'],
+    'input.aria-label': ['Image filename'],
+    div: {
+     className: 'preview',
+     img: {
+      src: ctx => ctx.src(),
+      alt: 'Image preview',
+      xmodel: 'dx',
+     },
+     p: {
+      className: 'preview-status',
+      role: ['status'],
+      textContent: 'Enter an image filename to see a preview.',
+     },
+    },
+   },
+
+   methods: {
+    src() {
+     const path = this.bind.path.trim();
+     return path ? '../../logo/' + path : '';
+    },
+    onmounted() {
+     const preview = document.querySelector('[name="src"] .preview');
+     const image = preview.querySelector('img');
+     const status = preview.querySelector('.preview-status');
+
+     function updatePreview() {
+      const hasSource = Boolean(image.getAttribute('src'));
+      const ready = hasSource && image.complete && image.naturalWidth > 0;
+      preview.toggleAttribute('data-ready', ready);
+      if (!hasSource) {
+       status.textContent = 'Enter an image filename to see a preview.';
+      } else if (!image.complete) {
+       status.textContent = 'Loading image…';
+      } else if (!ready) {
+       status.textContent = 'Image unavailable. Check the filename or try uxi.png.';
+      }
+     }
+
+     image.addEventListener('load', updatePreview);
+     image.addEventListener('error', updatePreview);
+     new MutationObserver(updatePreview).observe(image, { attributeFilter: ['src'] });
+     updatePreview();
+    },
+   },
+  });
+ </script>
+</body>
+
+</html>

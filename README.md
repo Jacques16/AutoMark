@@ -445,3 +445,8 @@ These examples illustrate the simplicity and power of AutoMark for generating HT
 ________
 That concludes the AutoMark documentation. We hope you find this framework useful for your web development projects. If you have any questions or feedback, feel free to contact us on GitHub.
 
+
+
+## AutoMark Next
+
+[AutoMark Next](AutoMark-Next/README.md) contains the current development version, including the JSON runtime, documentation, examples, and benchmarks.

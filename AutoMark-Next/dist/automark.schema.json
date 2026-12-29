@@ -1,0 +1,2815 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "data": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z_]\\w*$",
+        "not": {
+          "enum": [
+            "prototype",
+            "constructor",
+            "__proto__",
+            "frames",
+            "methods",
+            "toJSON"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/value"
+      }
+    },
+    "frames": {
+      "$ref": "#/$defs/frames"
+    }
+  },
+  "required": [
+    "version",
+    "data",
+    "frames"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "scalar": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 200
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
+    "action": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "set": {
+              "type": "object",
+              "minProperties": 1,
+              "maxProperties": 20
+            }
+          },
+          "required": [
+            "set"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "toggle": {
+              "type": "string",
+              "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+            }
+          },
+          "required": [
+            "toggle"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "push": {
+              "type": "object",
+              "properties": {
+                "to": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "value": {}
+              },
+              "required": [
+                "to",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "push"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "remove": {
+              "type": "object",
+              "properties": {
+                "to": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "where": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "to",
+                "where"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "remove"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "sequence": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "$ref": "#/$defs/action"
+              }
+            }
+          },
+          "required": [
+            "sequence"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "string",
+          "pattern": "^(?:#[a-fA-F0-9]{3,8}|[a-zA-Z]{1,20}|[1-9]00)$"
+        },
+        "backgroundColor": {
+          "type": "string",
+          "pattern": "^(?:#[a-fA-F0-9]{3,8}|[a-zA-Z]{1,20}|[1-9]00)$"
+        },
+        "fontWeight": {
+          "type": "string",
+          "pattern": "^(?:#[a-fA-F0-9]{3,8}|[a-zA-Z]{1,20}|[1-9]00)$"
+        },
+        "fontStyle": {
+          "type": "string",
+          "pattern": "^(?:#[a-fA-F0-9]{3,8}|[a-zA-Z]{1,20}|[1-9]00)$"
+        },
+        "textAlign": {
+          "type": "string",
+          "pattern": "^(?:#[a-fA-F0-9]{3,8}|[a-zA-Z]{1,20}|[1-9]00)$"
+        },
+        "textDecoration": {
+          "type": "string",
+          "pattern": "^(?:#[a-fA-F0-9]{3,8}|[a-zA-Z]{1,20}|[1-9]00)$"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": [
+            "null",
+            "boolean",
+            "number",
+            "string"
+          ]
+        },
+        {
+          "type": "array",
+          "maxItems": 1000,
+          "items": {
+            "$ref": "#/$defs/value"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "not": {
+              "enum": [
+                "prototype",
+                "constructor",
+                "__proto__",
+                "toJSON"
+              ]
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/value"
+          }
+        }
+      ]
+    },
+    "div": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "main": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "section": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "article": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "header": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "footer": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "h1": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "h2": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "h3": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "p": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "span": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "strong": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "small": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "em": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "b": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "i": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "br": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ul": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "ol": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "li": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "table": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "thead": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "tbody": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "tr": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "th": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "colSpan": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "td": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "colSpan": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "label": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "form": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "onsubmit": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "input": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "type": {
+              "enum": [
+                "text",
+                "number",
+                "checkbox",
+                "radio",
+                "range",
+                "date"
+              ]
+            },
+            "value": {
+              "$ref": "#/$defs/scalar"
+            },
+            "checked": {
+              "$ref": "#/$defs/scalar"
+            },
+            "placeholder": {
+              "$ref": "#/$defs/scalar"
+            },
+            "disabled": {
+              "$ref": "#/$defs/scalar"
+            },
+            "readOnly": {
+              "$ref": "#/$defs/scalar"
+            },
+            "min": {
+              "$ref": "#/$defs/scalar"
+            },
+            "max": {
+              "$ref": "#/$defs/scalar"
+            },
+            "step": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "button": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "type": {
+              "enum": [
+                "button",
+                "submit"
+              ]
+            },
+            "disabled": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "textarea": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "value": {
+              "$ref": "#/$defs/scalar"
+            },
+            "placeholder": {
+              "$ref": "#/$defs/scalar"
+            },
+            "disabled": {
+              "$ref": "#/$defs/scalar"
+            },
+            "readOnly": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "a": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "href": {
+              "type": "string",
+              "pattern": "^(?!//|javascript:|data:)[^{}\\s]+$"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            },
+            "$repeat": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "string",
+                  "pattern": "^[$a-zA-Z_][\\w$]*(?:\\.\\w+)*$"
+                },
+                "as": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "key": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "render": {
+                  "$ref": "#/$defs/frames",
+                  "maxProperties": 1
+                }
+              },
+              "required": [
+                "items",
+                "as",
+                "key",
+                "render"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "allOf": [
+            {
+              "$ref": "#/$defs/children"
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "img": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "textContent": {
+              "$ref": "#/$defs/scalar"
+            },
+            "show": {
+              "$ref": "#/$defs/scalar"
+            },
+            "title": {
+              "$ref": "#/$defs/scalar"
+            },
+            "style": {
+              "$ref": "#/$defs/style"
+            },
+            "aria-label": {
+              "$ref": "#/$defs/scalar"
+            },
+            "src": {
+              "type": "string",
+              "pattern": "^(?!//|javascript:|data:)[^{}\\s]+$"
+            },
+            "alt": {
+              "$ref": "#/$defs/scalar"
+            },
+            "onclick": {
+              "$ref": "#/$defs/action"
+            },
+            "oninput": {
+              "$ref": "#/$defs/action"
+            },
+            "onchange": {
+              "$ref": "#/$defs/action"
+            },
+            "onkeydown": {
+              "$ref": "#/$defs/action"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "children": {
+      "type": "object",
+      "patternProperties": {
+        "^div(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/div"
+        },
+        "^main(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/main"
+        },
+        "^section(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/section"
+        },
+        "^article(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/article"
+        },
+        "^header(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/header"
+        },
+        "^footer(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/footer"
+        },
+        "^h1(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/h1"
+        },
+        "^h2(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/h2"
+        },
+        "^h3(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/h3"
+        },
+        "^p(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/p"
+        },
+        "^span(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/span"
+        },
+        "^strong(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/strong"
+        },
+        "^small(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/small"
+        },
+        "^em(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/em"
+        },
+        "^b(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/b"
+        },
+        "^i(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/i"
+        },
+        "^br(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/br"
+        },
+        "^ul(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/ul"
+        },
+        "^ol(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/ol"
+        },
+        "^li(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/li"
+        },
+        "^table(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/table"
+        },
+        "^thead(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/thead"
+        },
+        "^tbody(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/tbody"
+        },
+        "^tr(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/tr"
+        },
+        "^th(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/th"
+        },
+        "^td(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/td"
+        },
+        "^label(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/label"
+        },
+        "^form(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/form"
+        },
+        "^input(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/input"
+        },
+        "^button(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/button"
+        },
+        "^textarea(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/textarea"
+        },
+        "^a(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/a"
+        },
+        "^img(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/img"
+        }
+      }
+    },
+    "frames": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 2000,
+      "patternProperties": {
+        "^div(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/div"
+        },
+        "^main(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/main"
+        },
+        "^section(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/section"
+        },
+        "^article(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/article"
+        },
+        "^header(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/header"
+        },
+        "^footer(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/footer"
+        },
+        "^h1(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/h1"
+        },
+        "^h2(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/h2"
+        },
+        "^h3(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/h3"
+        },
+        "^p(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/p"
+        },
+        "^span(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/span"
+        },
+        "^strong(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/strong"
+        },
+        "^small(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/small"
+        },
+        "^em(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/em"
+        },
+        "^b(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/b"
+        },
+        "^i(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/i"
+        },
+        "^br(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/br"
+        },
+        "^ul(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/ul"
+        },
+        "^ol(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/ol"
+        },
+        "^li(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/li"
+        },
+        "^table(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/table"
+        },
+        "^thead(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/thead"
+        },
+        "^tbody(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/tbody"
+        },
+        "^tr(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/tr"
+        },
+        "^th(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/th"
+        },
+        "^td(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/td"
+        },
+        "^label(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/label"
+        },
+        "^form(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/form"
+        },
+        "^input(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/input"
+        },
+        "^button(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/button"
+        },
+        "^textarea(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/textarea"
+        },
+        "^a(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/a"
+        },
+        "^img(?:[A-Z0-9][A-Za-z0-9_]*)?$": {
+          "$ref": "#/$defs/img"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

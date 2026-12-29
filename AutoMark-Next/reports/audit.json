@@ -1,0 +1,42 @@
+{
+  "stable": {
+    "lines": 3380,
+    "active": 3135,
+    "functions": 267,
+    "decisions": 913,
+    "complexity": 1181,
+    "dynamic": 1,
+    "raw": 103073,
+    "min": 49151,
+    "gzip": 18680,
+    "brotli": 16903,
+    "protections": {
+      "text": true,
+      "url": false,
+      "markup": false,
+      "event": true,
+      "csp": false
+    },
+    "smokeCoverage": 0.5336538461538461
+  },
+  "next": {
+    "lines": 889,
+    "active": 878,
+    "functions": 90,
+    "decisions": 260,
+    "complexity": 357,
+    "dynamic": 0,
+    "raw": 27641,
+    "min": 14258,
+    "gzip": 6270,
+    "brotli": 5578,
+    "protections": {
+      "text": true,
+      "url": true,
+      "markup": true,
+      "event": true,
+      "csp": true
+    },
+    "smokeCoverage": 0.6
+  }
+}

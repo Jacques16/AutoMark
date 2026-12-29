@@ -1,0 +1,138 @@
+{
+  "stable": [
+    {
+      "cycles": 0,
+      "usedSize": 1470348,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 10,
+      "usedSize": 1588116,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 20,
+      "usedSize": 1588532,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 30,
+      "usedSize": 1588632,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 40,
+      "usedSize": 1597332,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 50,
+      "usedSize": 1597640,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 60,
+      "usedSize": 1632588,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 70,
+      "usedSize": 1597800,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 80,
+      "usedSize": 1582776,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 90,
+      "usedSize": 1582844,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 100,
+      "usedSize": 1582880,
+      "nodes": 8,
+      "jsEventListeners": 14
+    }
+  ],
+  "next": [
+    {
+      "cycles": 0,
+      "usedSize": 1266800,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 10,
+      "usedSize": 1321268,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 20,
+      "usedSize": 1321444,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 30,
+      "usedSize": 1321444,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 40,
+      "usedSize": 1321752,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 50,
+      "usedSize": 1321568,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 60,
+      "usedSize": 1322016,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 70,
+      "usedSize": 1322060,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 80,
+      "usedSize": 1328152,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 90,
+      "usedSize": 1328192,
+      "nodes": 8,
+      "jsEventListeners": 14
+    },
+    {
+      "cycles": 100,
+      "usedSize": 1328288,
+      "nodes": 8,
+      "jsEventListeners": 14
+    }
+  ]
+}

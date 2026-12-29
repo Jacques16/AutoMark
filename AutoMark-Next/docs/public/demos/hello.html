@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Hello World</title>
+<link rel="stylesheet" href="demo.css">
+<main id="app"></main>
+<script src="../runtime/automark.js"></script>
+<script>
+  AutoMark({
+    el: '#app',
+    data: { name: 'World' },
+    frames: {
+      h1: ctx => `Hello ${ctx.name}!`,
+      input: { value: ctx => ctx.name, 'aria-label': 'Votre nom', 'on-value': 'name' }
+    }
+  })
+</script>
+</html>

@@ -1,0 +1,19 @@
+body {
+  max-width: 42rem;
+  margin: 4rem auto;
+  padding: 0 1rem;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+aside {
+  padding: 1rem;
+  border: 1px solid #bac4ce;
+}
+
+aside h2 {
+  margin-top: 0;
+}
+
+button {
+  font: inherit;
+}

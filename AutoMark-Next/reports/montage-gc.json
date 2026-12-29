@@ -1,0 +1,338 @@
+[
+  {
+    "mode": "shared",
+    "mount": "current-0",
+    "ms": 789.086,
+    "gc": 76.144,
+    "events": 1
+  },
+  {
+    "mode": "shared",
+    "mount": "previous-0",
+    "ms": 857.541,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "shared",
+    "mount": "previous-1",
+    "ms": 250.142,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "shared",
+    "mount": "current-1",
+    "ms": 142.458,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "shared",
+    "mount": "current-2",
+    "ms": 667.518,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "shared",
+    "mount": "previous-2",
+    "ms": 752.551,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "shared",
+    "mount": "previous-3",
+    "ms": 152.945,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "shared",
+    "mount": "current-3",
+    "ms": 125.165,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "shared",
+    "mount": "current-4",
+    "ms": 562.915,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "shared",
+    "mount": "previous-4",
+    "ms": 451.538,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "shared",
+    "mount": "previous-5",
+    "ms": 290.894,
+    "gc": 40.631,
+    "events": 1
+  },
+  {
+    "mode": "shared",
+    "mount": "current-5",
+    "ms": 134.285,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "shared",
+    "mount": "current-6",
+    "ms": 383.831,
+    "gc": 54.102,
+    "events": 1
+  },
+  {
+    "mode": "shared",
+    "mount": "previous-6",
+    "ms": 272.523,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "shared",
+    "mount": "previous-7",
+    "ms": 545.92,
+    "gc": 35.655,
+    "events": 1
+  },
+  {
+    "mode": "shared",
+    "mount": "current-7",
+    "ms": 122.832,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "shared",
+    "mount": "current-8",
+    "ms": 414.703,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "shared",
+    "mount": "previous-8",
+    "ms": 327.745,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "shared",
+    "mount": "previous-9",
+    "ms": 279.607,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "shared",
+    "mount": "current-9",
+    "ms": 152.095,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "shared",
+    "mount": "current-10",
+    "ms": 146,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "shared",
+    "mount": "previous-10",
+    "ms": 143.23,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "shared",
+    "mount": "previous-11",
+    "ms": 165.15,
+    "gc": 30.147,
+    "events": 1
+  },
+  {
+    "mode": "shared",
+    "mount": "current-11",
+    "ms": 134.81,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "separate",
+    "mount": "current-0",
+    "ms": 195.113,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "separate",
+    "mount": "previous-0",
+    "ms": 282.414,
+    "gc": 65.723,
+    "events": 1
+  },
+  {
+    "mode": "separate",
+    "mount": "previous-1",
+    "ms": 191.396,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "separate",
+    "mount": "current-1",
+    "ms": 924.039,
+    "gc": 151.749,
+    "events": 1
+  },
+  {
+    "mode": "separate",
+    "mount": "current-2",
+    "ms": 145.709,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "separate",
+    "mount": "previous-2",
+    "ms": 524.604,
+    "gc": 50.794,
+    "events": 1
+  },
+  {
+    "mode": "separate",
+    "mount": "previous-3",
+    "ms": 236.639,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "separate",
+    "mount": "current-3",
+    "ms": 384.299,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "separate",
+    "mount": "current-4",
+    "ms": 586.8,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "separate",
+    "mount": "previous-4",
+    "ms": 234.335,
+    "gc": 21.863,
+    "events": 1
+  },
+  {
+    "mode": "separate",
+    "mount": "previous-5",
+    "ms": 240.323,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "separate",
+    "mount": "current-5",
+    "ms": 88.537,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "separate",
+    "mount": "current-6",
+    "ms": 84.823,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "separate",
+    "mount": "previous-6",
+    "ms": 158.45,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "separate",
+    "mount": "previous-7",
+    "ms": 186.651,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "separate",
+    "mount": "current-7",
+    "ms": 282.615,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "separate",
+    "mount": "current-8",
+    "ms": 164.476,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "separate",
+    "mount": "previous-8",
+    "ms": 138.096,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "separate",
+    "mount": "previous-9",
+    "ms": 138.619,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "separate",
+    "mount": "current-9",
+    "ms": 849.864,
+    "gc": 46.222,
+    "events": 1
+  },
+  {
+    "mode": "separate",
+    "mount": "current-10",
+    "ms": 301.057,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "separate",
+    "mount": "previous-10",
+    "ms": 774.064,
+    "gc": 0,
+    "events": 0
+  },
+  {
+    "mode": "separate",
+    "mount": "previous-11",
+    "ms": 442.251,
+    "gc": 60.155,
+    "events": 1
+  },
+  {
+    "mode": "separate",
+    "mount": "current-11",
+    "ms": 143.851,
+    "gc": 0,
+    "events": 0
+  }
+]
